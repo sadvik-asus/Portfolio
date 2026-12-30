@@ -18,13 +18,31 @@ nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
 .theme-btn:hover{transform:translateY(-2px);border-color:var(--c);box-shadow:0 4px 16px var(--glow)}
 .theme-btn:active{transform:translateY(0) scale(.97)}
 main{max-width:1050px;margin:auto;padding:0 1.2rem}
-header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-h1{font-size:clamp(2.6rem,10vw,6rem);line-height:1.1}
+header{min-height:85vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:2.2rem;padding:2.5rem 0}
+.hero-intro{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+h1{font-size:clamp(2.4rem,5.4vw,4.3rem);line-height:1.1}
 h1 span{display:inline-block;background:linear-gradient(var(--c),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform .2s ease,filter .2s ease}
 h1 span:hover{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 6px 14px var(--glow))}
-.typed{font-size:1.4rem;min-height:2.4rem;margin:.5rem 0}
+.typed{font-size:1.35rem;min-height:2.2rem;margin:.5rem 0}
 .typed i{display:inline-block;width:2px;height:1.2em;background:var(--c);vertical-align:middle;animation:blink 1s steps(1) infinite}
-.hero-summary{max-width:42rem;margin:.35rem 0 .9rem;font-size:1.02rem;opacity:.86}
+.hero-summary{max-width:38rem;margin:.35rem 0 .9rem;font-size:1rem;opacity:.86}
+.hero-box{height:auto;text-align:left;padding:1.3rem}
+.hero-more{font-size:.82rem}
+.hero-stack{display:grid;gap:.65rem;margin-top:.65rem}
+.hero-skill-item{display:flex;align-items:center;gap:.85rem;padding:.75rem .9rem;border-radius:14px;border:1px solid var(--border);background:var(--bg);color:var(--fg);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.hero-skill-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--spot);color:var(--c);flex-shrink:0;transition:transform .22s ease,background .22s ease,color .22s ease}
+.hero-skill-text{display:grid;gap:.1rem;min-width:0;flex:1}
+.hero-skill-text strong{font-size:.92rem}
+.hero-skill-text span{font-size:.8rem;opacity:.78;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-skill-arrow{opacity:.5;flex-shrink:0;transition:transform .22s ease,opacity .22s ease,color .22s ease}
+.hero-skill-item:hover{transform:translateX(4px);border-color:var(--c);box-shadow:0 6px 20px var(--glow);background:linear-gradient(90deg,var(--spot),transparent)}
+.hero-skill-item:hover .hero-skill-icon{transform:scale(1.08);background:var(--c);color:var(--btn-main-fg)}
+.hero-skill-item:hover .hero-skill-arrow{opacity:1;color:var(--c);transform:translateX(3px)}
+@media (max-width:860px){
+  header{grid-template-columns:1fr;text-align:center}
+  .hero-intro{align-items:center;text-align:center}
+  .hero-intro .row,.hero-intro .socials{justify-content:center}
+}
 @keyframes blink{50%{opacity:0}}
 section{padding:4rem 0}
 h2{font-size:2rem;margin-bottom:1.5rem}
