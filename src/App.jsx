@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, MotionConfig, useScroll, useInView, animate } from 'framer-motion';
-import { Sun, Moon, Mail, X, Copy, Check, ExternalLink, GraduationCap } from 'lucide-react';
-import { roles, heroSummary, stats, education, skills, timeline, projects, certs, links } from './data';
+import { Sun, Moon, Mail, X, Copy, Check, ExternalLink, GraduationCap, LayoutGrid, Server, Database, BrainCircuit, ArrowRight } from 'lucide-react';
+import { roles, heroSummary, heroStacks, stats, education, skills, timeline, projects, certs, links } from './data';
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const getInitialTheme = () => {
@@ -222,6 +222,13 @@ function EmailModal({ open, onClose, email }) {
   );
 }
 
+const STACK_ICONS = {
+  frontend: LayoutGrid,
+  backend: Server,
+  database: Database,
+  ai: BrainCircuit
+};
+
 export default function App() {
   const { scrollYProgress } = useScroll();
   const [filter, setFilter] = useState('All');
@@ -256,36 +263,65 @@ export default function App() {
       </nav>
       <main>
         <header>
-          <p>Hi, I’m</p>
-          <h1 aria-label="Sadvik Kumar">{[...'Sadvik Kumar'].map((c, i) => (
-            <motion.span aria-hidden="true" key={i} initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .06, type: 'spring' }}>{c === ' ' ? '\u00a0' : c}</motion.span>
-          ))}</h1>
-          <Typed />
-          <p className="hero-summary">{heroSummary}</p>
-          <div className="row">
-            <a className="btn main" href="#projects">See my work</a>
-            <a className="btn" href={resume} download>Download resume</a>
-          </div>
-          <div className="socials">
-            <button type="button" className="social-pill" onClick={() => setEmailOpen(true)} aria-label="Email me">
-              <Mail size={16} aria-hidden="true" />
-              <span>Email</span>
-            </button>
-            <A className="social-pill" href={links.linkedin} aria-label="LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              <span>LinkedIn</span>
-            </A>
-            <A className="social-pill" href={links.github} aria-label="GitHub">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-              <span>GitHub</span>
-            </A>
-            {links.instagram && (
-              <A className="social-pill" href={links.instagram} aria-label="Instagram">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                <span>Instagram</span>
+          <div className="hero-intro">
+            <p>Hi, I’m</p>
+            <h1 aria-label="Sadvik Kumar">{[...'Sadvik Kumar'].map((c, i) => (
+              <motion.span aria-hidden="true" key={i} initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .06, type: 'spring' }}>{c === ' ' ? '\u00a0' : c}</motion.span>
+            ))}</h1>
+            <Typed />
+            <p className="hero-summary">{heroSummary}</p>
+            <div className="row">
+              <a className="btn main" href="#projects">See my work</a>
+              <a className="btn" href={resume} download>Download resume</a>
+            </div>
+            <div className="socials">
+              <button type="button" className="social-pill" onClick={() => setEmailOpen(true)} aria-label="Email me">
+                <Mail size={16} aria-hidden="true" />
+                <span>Email</span>
+              </button>
+              <A className="social-pill" href={links.linkedin} aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                <span>LinkedIn</span>
               </A>
-            )}
+              <A className="social-pill" href={links.github} aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+                <span>GitHub</span>
+              </A>
+              {links.instagram && (
+                <A className="social-pill" href={links.instagram} aria-label="Instagram">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                  <span>Instagram</span>
+                </A>
+              )}
+            </div>
           </div>
+
+          <motion.aside className="card hero-box" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .25 }}>
+            <div className="card-head">
+              <span className="edu-meta">Core Stack</span>
+              <a className="hero-more" href="#skills" onClick={() => setSkillFilter('All')}>All skills ↗</a>
+            </div>
+            <div className="hero-stack">
+              {heroStacks.map(s => {
+                const Icon = STACK_ICONS[s.key];
+                return (
+                  <a
+                    key={s.key}
+                    href="#skills"
+                    className="hero-skill-item"
+                    onClick={() => setSkillFilter(s.group)}
+                  >
+                    <span className="hero-skill-icon"><Icon size={18} aria-hidden="true" /></span>
+                    <div className="hero-skill-text">
+                      <strong>{s.title}</strong>
+                      <span>{s.items}</span>
+                    </div>
+                    <ArrowRight size={15} className="hero-skill-arrow" aria-hidden="true" />
+                  </a>
+                );
+              })}
+            </div>
+          </motion.aside>
         </header>
 
         <Section id="about" title="About me">
