@@ -25,6 +25,8 @@ export const projects = [
   { name: 'Health Insurance Prediction', cat: 'AI/ML', repo: 'Health-insurance-prediction', text: 'Predicts which health insurance customers may want vehicle insurance.', tags: 'Jupyter, Machine Learning' }
 ];
 export const certs = [
+  { title: 'Pega National Internship Program · SmartBridge', text: 'Aug – Sep 2026 · Internship Completion Certificate · Low-code Vehicle Service Management', url: timeline[0].url },
+  { title: 'AI & ML Internship · AICTE-Edunet (IBM SkillsBuild)', text: 'Jun – Jul 2025 · Internship Completion Certificate · Income Classification Pipeline', url: timeline[1].url },
   { title: 'Code Unnati – Advanced', text: '2025–26 · AI/ML, Deep Learning, Edge Computing, SAP Analytics Cloud, ABAP', url: drive('1-IhU5BV9PbYkVR6CU2JHJjpcnT5JHoeq') },
   { title: 'Code Unnati – Foundation', text: '2024–25 · Python, Data Analysis, AI, SAP Conversational AI', url: drive('1BL8gZgZWv_sgSXqIjZU9gX3Gklqok8lH') },
   { title: 'AI Club ECET · Event Lead', text: 'CIPHER STORM hackathon (Mar 2026) and IoT Workshop (Apr 2025).' }
