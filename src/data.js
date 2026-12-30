@@ -1,5 +1,5 @@
 const drive = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
-export const links = { github: 'https://github.com/sadvik-asus', linkedin: 'https://www.linkedin.com/in/sadvikkumar', email: 'vadlasadvik99@gmail.com' };
+export const links = { github: 'https://github.com/sadvik-asus', linkedin: 'https://www.linkedin.com/in/sadvikkumar', email: 'vadlasadvik99@gmail.com', instagram: 'https://www.instagram.com/blexed._sadvik' };
 export const roles = ['AI/ML Engineer', 'Software Developer', 'Full-Stack Builder', 'Network Security Enthusiast'];
 export const skills = [
   ['AI & ML', 'TensorFlow, PyTorch, Scikit-learn, Deep Learning, Federated Learning, NLP, Time-Series Forecasting, Anomaly Detection, OpenCV, Pandas, NumPy'],

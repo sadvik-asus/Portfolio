@@ -32,6 +32,11 @@ h3{margin:.3rem 0}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn.main{background:linear-gradient(90deg,var(--c),var(--p));color:var(--btn-main-fg);font-weight:700;border-color:transparent}
 .btn.main:hover{filter:brightness(1.08);box-shadow:0 10px 28px var(--glow)}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem;margin-top:.6rem}
+.social-pill{display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:99px;padding:.4rem .95rem;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease}
+.social-pill svg{transition:transform .22s ease}
+.social-pill:hover{transform:translateY(-3px);border-color:var(--c);color:var(--c);box-shadow:0 6px 20px var(--glow)}
+.social-pill:hover svg{transform:scale(1.12)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1.2rem}
 .four{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .card{height:100%;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.4rem;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease}
