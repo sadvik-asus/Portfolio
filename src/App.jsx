@@ -173,7 +173,7 @@ export default function App() {
           </motion.div>
         </Section>
 
-        <Section id="certificates" title="Certificates & leadership">
+        <Section id="certificates" title="Certificates">
           <div className="grid">{certs.map(c => (
             <Reveal key={c.title} className="card"><h3>{c.title}</h3><p>{c.text}</p>{c.url && <A href={c.url}>View certificate ↗</A>}</Reveal>
           ))}</div>
