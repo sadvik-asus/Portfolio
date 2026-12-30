@@ -24,6 +24,7 @@ h1 span{display:inline-block;background:linear-gradient(var(--c),var(--p));-webk
 h1 span:hover{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 6px 14px var(--glow))}
 .typed{font-size:1.4rem;min-height:2.4rem;margin:.5rem 0}
 .typed i{display:inline-block;width:2px;height:1.2em;background:var(--c);vertical-align:middle;animation:blink 1s steps(1) infinite}
+.hero-summary{max-width:42rem;margin:.35rem 0 .9rem;font-size:1.02rem;opacity:.86}
 @keyframes blink{50%{opacity:0}}
 section{padding:4rem 0}
 h2{font-size:2rem;margin-bottom:1.5rem}
@@ -52,6 +53,12 @@ h3{margin:.3rem 0}
 .tilt .row{margin:auto 0 0;padding-top:1rem}
 .stat{text-align:center}.stat b{display:block;font-size:2.4rem;color:var(--c);transition:transform .25s ease}
 .stat:hover b{transform:scale(1.08)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+.edu-meta{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--p)}
+.edu-school{opacity:.85;font-size:.95rem;margin-bottom:.25rem}
+.score-badge{font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;background:var(--spot);color:var(--c);border:1px solid var(--c)}
+.count-badge{font-size:.75rem;font-weight:600;padding:.1rem .55rem;border-radius:99px;background:var(--tag);color:var(--p)}
+.skill-card{display:flex;flex-direction:column}
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
 .tags span{font-size:.78rem;padding:.15rem .65rem;border-radius:99px;background:var(--tag);border:1px solid transparent;transition:transform .2s ease,background .2s ease,border-color .2s ease}
 .tags span:hover{transform:translateY(-2px);background:var(--tag-hover);border-color:var(--p)}
