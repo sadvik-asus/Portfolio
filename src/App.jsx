@@ -1,11 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, MotionConfig, useScroll, useInView, animate } from 'framer-motion';
+import { Sun, Moon } from 'lucide-react';
 import { roles, stats, skills, timeline, projects, certs, links } from './data';
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const getInitialTheme = () => {
+  try {
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+};
 
-function Network() {
+function Network({ theme }) {
   const ref = useRef(null);
+  const themeRef = useRef(theme);
+  useEffect(() => { themeRef.current = theme; }, [theme]);
+
   useEffect(() => {
     const c = ref.current, x = c.getContext('2d');
     let w, h, raf, pts;
@@ -15,16 +26,18 @@ function Network() {
       pts = Array.from({ length: Math.min(80, w / 14) }, () => ({ x: Math.random() * w, y: Math.random() * h, a: Math.random() - .5, b: Math.random() - .5 }));
       if (calm()) draw();
     };
-    const line = (p, q, d) => { const l = Math.hypot(p.x - q.x, p.y - q.y); if (l < d) { x.strokeStyle = `rgba(110,200,255,${(1 - l / d) * .35})`; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); } };
+    const line = (p, q, d, rgb) => { const l = Math.hypot(p.x - q.x, p.y - q.y); if (l < d) { x.strokeStyle = `rgba(${rgb},${(1 - l / d) * .35})`; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke(); } };
     function draw() {
+      const light = themeRef.current === 'light';
+      const rgb = light ? '2,132,199' : '110,200,255';
       x.clearRect(0, 0, w, h);
       pts.forEach((p, i) => {
         p.x += p.a * .5; p.y += p.b * .5;
         if (p.x < 0 || p.x > w) p.a *= -1;
         if (p.y < 0 || p.y > h) p.b *= -1;
-        x.fillStyle = '#7dd3fc'; x.fillRect(p.x, p.y, 2, 2);
-        pts.slice(i + 1).forEach(q => line(p, q, 120));
-        line(p, mouse, 180);
+        x.fillStyle = light ? '#0284c7' : '#7dd3fc'; x.fillRect(p.x, p.y, 2, 2);
+        pts.slice(i + 1).forEach(q => line(p, q, 120, rgb));
+        line(p, mouse, 180, rgb);
       });
       if (!calm()) raf = requestAnimationFrame(draw);
     }
@@ -33,6 +46,11 @@ function Network() {
     addEventListener('resize', size); addEventListener('pointermove', move);
     return () => { cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('pointermove', move); };
   }, []);
+  useEffect(() => {
+    if (!calm()) return;
+    const c = ref.current;
+    if (c) window.dispatchEvent(new Event('resize'));
+  }, [theme]);
   return <canvas ref={ref} className="net" />;
 }
 
@@ -77,13 +95,31 @@ const A = ({ href, children, ...p }) => <a href={href} target="_blank" rel="nore
 export default function App() {
   const { scrollYProgress } = useScroll();
   const [filter, setFilter] = useState('All');
+  const [theme, setTheme] = useState(getInitialTheme);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch { /* ignore storage errors */ }
+  }, [theme]);
   const cats = ['All', ...new Set(projects.map(p => p.cat))];
   const resume = import.meta.env.BASE_URL + 'Sadvik_Kumar_Resume.pdf';
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
   return (
     <MotionConfig reducedMotion="user">
-      <Network />
+      <Network theme={theme} />
       <motion.div className="bar" style={{ scaleX: scrollYProgress }} />
-      <nav>{['About', 'Skills', 'Experience', 'Projects', 'Certificates', 'Contact'].map(n => <a key={n} href={'#' + n.toLowerCase()}>{n}</a>)}</nav>
+      <nav>
+        {['About', 'Skills', 'Experience', 'Projects', 'Certificates', 'Contact'].map(n => <a key={n} href={'#' + n.toLowerCase()}>{n}</a>)}
+        <button
+          type="button"
+          className="theme-btn"
+          onClick={() => setTheme(nextTheme)}
+          aria-label={`Switch to ${nextTheme} mode`}
+          title={`Switch to ${nextTheme} mode`}
+        >
+          {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+          <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+        </button>
+      </nav>
       <main>
         <header>
           <p>Hi, I’m</p>
