@@ -1,10 +1,12 @@
-:root{color-scheme:dark;--bg:#070a14;--fg:#e6edf7;--nav:#070a14cc;--card:#111729d9;--card-solid:#111729;--border:#ffffff1a;--btn-border:#ffffff33;--c:#22d3ee;--p:#a78bfa;--glow:#22d3ee55;--spot:#22d3ee26;--tag:#a78bfa22;--tag-hover:#a78bfa40;--btn-main-fg:#070a14;--shadow:rgba(2,6,23,.45)}
-:root[data-theme='light']{color-scheme:light;--bg:#f8fafc;--fg:#0f172a;--nav:#f8fafccc;--card:#ffffffeb;--card-solid:#ffffff;--border:#0f172a18;--btn-border:#0f172a2e;--c:#0284c7;--p:#7c3aed;--glow:#0284c738;--spot:#0284c71c;--tag:#7c3aed18;--tag-hover:#7c3aed30;--btn-main-fg:#ffffff;--shadow:rgba(15,23,42,.1)}
+:root{color-scheme:dark;--bg:#070a14;--fg:#e6edf7;--nav:#070a14cc;--card:#111729d9;--card-solid:#111729;--border:#ffffff1a;--btn-border:#ffffff33;--c:#22d3ee;--p:#a78bfa;--glow:#22d3ee55;--spot:#22d3ee26;--cursor-a:rgba(34,211,238,.18);--cursor-b:rgba(167,139,250,.09);--tag:#a78bfa22;--tag-hover:#a78bfa40;--btn-main-fg:#070a14;--shadow:rgba(2,6,23,.45)}
+:root[data-theme='light']{color-scheme:light;--bg:#f8fafc;--fg:#0f172a;--nav:#f8fafccc;--card:#ffffffeb;--card-solid:#ffffff;--border:#0f172a18;--btn-border:#0f172a2e;--c:#0284c7;--p:#7c3aed;--glow:#0284c738;--spot:#0284c71c;--cursor-a:rgba(2,132,199,.14);--cursor-b:rgba(124,58,237,.07);--tag:#7c3aed18;--tag-hover:#7c3aed30;--btn-main-fg:#ffffff;--shadow:rgba(15,23,42,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:4rem}
 body{background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;overflow-x:hidden;transition:background .3s ease,color .3s ease}
 a{color:var(--c);text-decoration:none;transition:color .2s ease,opacity .2s ease}
 .net{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.cursor-glow{position:fixed;top:0;left:0;width:320px;height:320px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(circle,var(--cursor-a) 0%,var(--cursor-b) 42%,transparent 72%);transition:opacity .25s ease;will-change:transform}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
 .bar{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c),var(--p));transform-origin:0 0;z-index:3}
 nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.2rem;padding:.8rem 1.2rem;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);font-size:.9rem;transition:background .3s ease,border-color .3s ease}
 nav a{position:relative;padding:.25rem .1rem;transition:color .2s ease,transform .2s ease}

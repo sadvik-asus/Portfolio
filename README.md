@@ -1,61 +1,65 @@
-# Sadvik Kumar - Personal Portfolio 🚀
+# Sadvik Kumar - Personal Portfolio
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A modern, animated, and fully responsive personal portfolio website built to showcase my projects in AI/ML Engineering, Data Science, and Full Stack Development.
+Personal portfolio website built with React, Vite, and Framer Motion to showcase my AI/ML, Security, Networking, and Full-Stack projects, internship experience, and certificates.
 
-![Portfolio Preview](./src/assets/hero.png) *(Preview placeholder)*
+## Features
 
-## 🌟 Features
+- **Light & Dark Theme Toggle**: Sticky navbar toggle with `localStorage` persistence and theme-adaptive CSS variables and canvas colors (dark mode by default).
+- **Interactive Hero & Particle Network**: Cursor-reactive HTML5 canvas network background, animated letter-by-letter heading, typing role switcher, direct resume download, and social links (Email, LinkedIn, GitHub, Instagram).
+- **Email Provider Chooser Modal**: Clicking **Email** or **Email me** opens an accessible dialog to compose via **Gmail**, **Outlook**, **Default Mail App (`mailto:`)**, or **copy the email address** to clipboard.
+- **Filterable Projects & 3D Tilt Cards**: Filter projects by category (`All`, `AI/ML`, `Security`, `Networking`) with animated layout transitions, 3D perspective tilt, and cursor-tracking radial spotlights.
+- **Experience & Certificates**: Internship timeline (SmartBridge Pega & AICTE-Edunet IBM SkillsBuild) and verified certificates (internship completions and Code Unnati courses).
+- **Responsive & Accessible Motion**: Ambient cursor glow (`CursorGlow`) plus hover effects across cards, buttons, tags, and nav links, with `prefers-reduced-motion` support.
 
-- **Dynamic Hero Section**: Engaging animated introductory section featuring my core competencies.
-- **Projects Showcase**: A clean, grid-based layout detailing my latest work in Deep Learning, Federated Learning, and Cybersecurity.
-- **Glassmorphism UI**: Beautiful, modern frosted glass card designs for projects.
-- **Responsive Design**: Fully optimized for mobile, tablet, and desktop viewing.
-- **Smooth Animations**: Powered by Framer Motion for buttery-smooth page transitions and element reveals.
+## Tech Stack
 
-## 🛠️ Tech Stack
-
-- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Framework**: [React 19](https://react.dev/) + [Vite 8](https://vite.dev/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Styling**: Vanilla CSS (CSS3 with custom properties and Flexbox/Grid layouts)
+- **Icons**: [Lucide React](https://lucide.dev/) + inline SVG brand icons
+- **Styling**: Vanilla CSS (`src/index.css`) using custom properties
+- **Linting & CI/CD**: [oxlint](https://oxc.rs/) + GitHub Pages deployment via `.github/workflows/deploy.yml`
 
-## 🚀 Getting Started
+## Project Structure
 
-To run this project locally on your machine, follow these steps:
+```text
+├── public/
+│   ├── Sadvik_Kumar_Resume.pdf
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── App.jsx        # Layout, sections, theme toggle, particle canvas, email modal
+│   ├── data.js        # Profile links, skills, timeline, projects, certs, stats
+│   ├── index.css      # Theme variables, hover transitions, modal & card styles
+│   └── main.jsx       # React entry point
+├── .github/workflows/deploy.yml
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Getting Started
 
 ### Prerequisites
 
-Make sure you have [Node.js](https://nodejs.org/) installed on your machine.
+- [Node.js](https://nodejs.org/) (v20+ recommended)
 
-### Installation
+### Commands
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/sadvik-asus/Portfolio.git
-   cd Portfolio
-   ```
+```bash
+git clone https://github.com/sadvik-asus/Portfolio.git
+cd Portfolio
+npm install
+npm run dev       # Start local dev server
+npm run lint      # Run oxlint
+npm run build     # Build production bundle into dist/
+npm run preview   # Preview production build locally
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+## Connect with Me
 
-3. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **View the site**
-   Open your browser and navigate to the local URL provided by Vite (usually `http://localhost:5173`).
-
-## 📬 Connect with Me
-
+- **Email**: [vadlasadvik99@gmail.com](mailto:vadlasadvik99@gmail.com)
 - **GitHub**: [@sadvik-asus](https://github.com/sadvik-asus)
-- **Role**: CS Student | AI/ML Engineer & Data Scientist
-- **Focus**: Turning data into predictions using Python, TensorFlow, & Scikit-Learn.
-
----
-
-*Designed and engineered by Sadvik Kumar (2026)*
+- **LinkedIn**: [linkedin.com/in/sadvikkumar](https://www.linkedin.com/in/sadvikkumar)
+- **Instagram**: [@blexed._sadvik](https://www.instagram.com/blexed._sadvik)

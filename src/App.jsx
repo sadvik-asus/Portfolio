@@ -54,6 +54,56 @@ function Network({ theme }) {
   return <canvas ref={ref} className="net" />;
 }
 
+function CursorGlow() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || calm() || !window.matchMedia('(pointer: fine)').matches) return;
+    let raf = 0;
+    let active = false;
+    const target = { x: 0, y: 0 };
+    const cur = { x: 0, y: 0 };
+
+    const tick = () => {
+      cur.x += (target.x - cur.x) * 0.18;
+      cur.y += (target.y - cur.y) * 0.18;
+      el.style.transform = `translate3d(${cur.x - 160}px, ${cur.y - 160}px, 0)`;
+      if (Math.hypot(target.x - cur.x, target.y - cur.y) > 0.5) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const move = e => {
+      if (e.pointerType !== 'mouse') return;
+      target.x = e.clientX;
+      target.y = e.clientY;
+      if (!active) {
+        active = true;
+        cur.x = target.x;
+        cur.y = target.y;
+        el.style.opacity = '1';
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    const leave = () => {
+      active = false;
+      el.style.opacity = '0';
+    };
+
+    addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('mouseleave', leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('pointermove', move);
+      document.removeEventListener('mouseleave', leave);
+    };
+  }, []);
+  return <div ref={ref} className="cursor-glow" aria-hidden="true" />;
+}
+
 function Typed() {
   const [s, set] = useState({ i: 0, n: 0, del: false });
   useEffect(() => {
@@ -187,6 +237,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Network theme={theme} />
+      <CursorGlow />
       <motion.div className="bar" style={{ scaleX: scrollYProgress }} />
       <nav>
         {['About', 'Skills', 'Experience', 'Projects', 'Certificates', 'Contact'].map(n => <a key={n} href={'#' + n.toLowerCase()}>{n}</a>)}
