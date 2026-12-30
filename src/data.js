@@ -1,13 +1,33 @@
 const drive = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
 export const links = { github: 'https://github.com/sadvik-asus', linkedin: 'https://www.linkedin.com/in/sadvikkumar', email: 'vadlasadvik99@gmail.com', instagram: 'https://www.instagram.com/blexed._sadvik' };
-export const roles = ['AI/ML Engineer', 'Software Developer', 'Full-Stack Builder', 'Network Security Enthusiast'];
+export const roles = ['AI/ML Engineer', 'Associate Software Developer', 'Full-Stack Builder', 'Network Security Enthusiast'];
+export const heroSummary = 'Final-year B.Tech CSE (AI & ML) student seeking Associate Software Developer and AI/ML roles — building end-to-end ML pipelines, RAG systems, and full-stack apps with Python, FastAPI, React, and SQL.';
+export const education = [
+  {
+    degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
+    school: 'Ellenki College of Engineering and Technology',
+    location: 'Hyderabad, Telangana',
+    period: '2023 – 2027',
+    score: 'CGPA: 9.26 / 10.0',
+    highlights: 'Machine Learning, Deep Learning, Federated Learning, Computer Networks, Full-Stack Development'
+  },
+  {
+    degree: 'Intermediate (Class XII)',
+    school: 'Sri Chaitanya Junior College',
+    period: '2021 – 2023',
+    score: 'GPA: 9.5 / 10.0',
+    highlights: 'Mathematics, Physics, Chemistry (MPC)'
+  }
+];
 export const skills = [
-  ['AI & ML', 'TensorFlow, PyTorch, Scikit-learn, Deep Learning, Federated Learning, NLP, Time-Series Forecasting, Anomaly Detection, OpenCV, Pandas, NumPy'],
-  ['Generative AI', 'RAG, Embeddings, Groq Llama-3, Google Gemini, Sentence-Transformers'],
-  ['Languages', 'Python, Java, JavaScript, TypeScript, SQL, HTML/CSS'],
-  ['Web & APIs', 'React, Vite, Tailwind CSS, FastAPI, Flask, REST APIs'],
-  ['Databases & Tools', 'MySQL, PostgreSQL, SQLite, Docker, Git/GitHub, GitHub Actions, Pytest'],
-  ['Networking & Security', 'P4-16, SDN, TCP/IP, Mininet']
+  { name: 'Languages', group: 'Core & Web', list: 'Python, Java, JavaScript (ES6+), SQL, HTML/CSS' },
+  { name: 'Backend & APIs', group: 'Core & Web', list: 'REST APIs, FastAPI, Flask, JSON' },
+  { name: 'Web & Frontend', group: 'Core & Web', list: 'React, Vite, TypeScript, Tailwind CSS, Responsive Design, Dark/Light Theming' },
+  { name: 'ML Frameworks', group: 'AI & ML', list: 'TensorFlow, PyTorch, Scikit-learn, Pandas, NumPy, OpenCV, PySyft / Flower, Librosa, Streamlit, Sentence-Transformers' },
+  { name: 'Generative AI & ML', group: 'AI & ML', list: 'RAG, Embeddings, Groq Llama-3, Google Gemini, Deep Learning, Federated Learning, NLP, Time-Series Forecasting, Anomaly Detection' },
+  { name: 'Databases', group: 'Data & Tools', list: 'MySQL, PostgreSQL (Supabase, pgvector), SQLite' },
+  { name: 'Tools & Platforms', group: 'Data & Tools', list: 'Docker, Docker Compose, Git/GitHub, GitHub Actions, Pytest, Vercel, Render, Pega Platform, VS Code, PyCharm' },
+  { name: 'Networking & Security', group: 'Networking', list: 'P4-16, SDN, TCP/IP, Mininet' }
 ];
 export const timeline = [
   { when: 'Aug – Sep 2026', title: 'Pega National Internship Program · SmartBridge', text: 'Built a low-code Vehicle Service Management app with a five-stage case workflow and skill-based routing.', url: drive('1mavE6ymM54_nn-Lyel_hOkgKs6pSDA0D') },
