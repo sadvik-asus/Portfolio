@@ -2,6 +2,12 @@ const drive = id => `https://drive.google.com/file/d/${id}/view?usp=sharing`;
 export const links = { github: 'https://github.com/sadvik-asus', linkedin: 'https://www.linkedin.com/in/sadvikkumar', email: 'vadlasadvik99@gmail.com', instagram: 'https://www.instagram.com/blexed._sadvik' };
 export const roles = ['AI/ML Engineer', 'Associate Software Developer', 'Full-Stack Builder', 'Network Security Enthusiast'];
 export const heroSummary = 'Final-year B.Tech CSE (AI & ML) student seeking Associate Software Developer and AI/ML roles — building end-to-end ML pipelines, RAG systems, and full-stack apps with Python, FastAPI, React, and SQL.';
+export const heroStacks = [
+  { key: 'frontend', title: 'Frontend', group: 'Core & Web', items: 'React, Vite, TypeScript, Tailwind CSS' },
+  { key: 'backend', title: 'Backend', group: 'Core & Web', items: 'FastAPI, Flask, REST APIs, Python' },
+  { key: 'database', title: 'Databases', group: 'Data & Tools', items: 'PostgreSQL, pgvector, MySQL, SQLite' },
+  { key: 'ai', title: 'AI & ML', group: 'AI & ML', items: 'TensorFlow, PyTorch, RAG, Gemini & Llama-3' }
+];
 export const education = [
   {
     degree: 'B.Tech in Computer Science & Engineering (AI & ML)',
