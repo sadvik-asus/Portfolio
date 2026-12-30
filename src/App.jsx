@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, MotionConfig, useScroll, useInView, animate } from 'framer-motion';
-import { Sun, Moon, Mail, X, Copy, Check, ExternalLink } from 'lucide-react';
-import { roles, stats, skills, timeline, projects, certs, links } from './data';
+import { Sun, Moon, Mail, X, Copy, Check, ExternalLink, GraduationCap } from 'lucide-react';
+import { roles, heroSummary, stats, education, skills, timeline, projects, certs, links } from './data';
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const getInitialTheme = () => {
@@ -225,6 +225,7 @@ function EmailModal({ open, onClose, email }) {
 export default function App() {
   const { scrollYProgress } = useScroll();
   const [filter, setFilter] = useState('All');
+  const [skillFilter, setSkillFilter] = useState('All');
   const [theme, setTheme] = useState(getInitialTheme);
   const [emailOpen, setEmailOpen] = useState(false);
   useEffect(() => {
@@ -232,6 +233,7 @@ export default function App() {
     try { localStorage.setItem('theme', theme); } catch { /* ignore storage errors */ }
   }, [theme]);
   const cats = ['All', ...new Set(projects.map(p => p.cat))];
+  const skillCats = ['All', ...new Set(skills.map(s => s.group))];
   const resume = import.meta.env.BASE_URL + 'Sadvik_Kumar_Resume.pdf';
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
   return (
@@ -240,7 +242,7 @@ export default function App() {
       <CursorGlow />
       <motion.div className="bar" style={{ scaleX: scrollYProgress }} />
       <nav>
-        {['About', 'Skills', 'Experience', 'Projects', 'Certificates', 'Contact'].map(n => <a key={n} href={'#' + n.toLowerCase()}>{n}</a>)}
+        {['About', 'Education', 'Skills', 'Experience', 'Projects', 'Certificates', 'Contact'].map(n => <a key={n} href={'#' + n.toLowerCase()}>{n}</a>)}
         <button
           type="button"
           className="theme-btn"
@@ -259,6 +261,7 @@ export default function App() {
             <motion.span aria-hidden="true" key={i} initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * .06, type: 'spring' }}>{c === ' ' ? '\u00a0' : c}</motion.span>
           ))}</h1>
           <Typed />
+          <p className="hero-summary">{heroSummary}</p>
           <div className="row">
             <a className="btn main" href="#projects">See my work</a>
             <a className="btn" href={resume} download>Download resume</a>
@@ -286,17 +289,44 @@ export default function App() {
         </header>
 
         <Section id="about" title="About me">
-          <Reveal><p className="lead">Final-year B.Tech CSE (AI &amp; ML) student at Ellenki College of Engineering and Technology, Hyderabad. I enjoy building ML pipelines and end-to-end projects, from data and models to APIs and a working interface.</p></Reveal>
+          <Reveal><p className="lead">I focus on turning machine learning research and system design into reliable, usable software—spanning RAG pipelines, deep learning models, REST APIs, programmable networking, and responsive interfaces.</p></Reveal>
           <div className="grid four">{stats.map(s => <Count key={s.label} {...s} />)}</div>
         </Section>
 
-        <Section id="skills" title="Skills">
-          <div className="grid">{skills.map(([name, list], i) => (
-            <Reveal key={name} delay={i * .08} className="card">
-              <h3>{name}</h3>
-              <div className="tags">{list.split(', ').map(t => <span key={t}>{t}</span>)}</div>
+        <Section id="education" title="Education">
+          <div className="grid">{education.map((e, i) => (
+            <Reveal key={e.school} delay={i * .08} className="card edu-card">
+              <div className="card-head">
+                <span className="edu-meta"><GraduationCap size={16} aria-hidden="true" /> {e.period}{e.location ? ` · ${e.location}` : ''}</span>
+                <span className="score-badge">{e.score}</span>
+              </div>
+              <h3>{e.degree}</h3>
+              <p className="edu-school">{e.school}</p>
+              <div className="tags">{e.highlights.split(', ').map(h => <span key={h}>{h}</span>)}</div>
             </Reveal>
           ))}</div>
+        </Section>
+
+        <Section id="skills" title="Skills & technologies">
+          <div className="row">{skillCats.map(c => <button key={c} className={'btn' + (c === skillFilter ? ' main' : '')} aria-pressed={c === skillFilter} onClick={() => setSkillFilter(c)}>{c}</button>)}</div>
+          <motion.div layout className="grid">
+            <AnimatePresence mode="popLayout">
+              {skills.filter(s => skillFilter === 'All' || s.group === skillFilter).map(s => {
+                const items = s.list.split(', ');
+                return (
+                  <motion.div layout key={s.name} initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .9 }}>
+                    <article className="card skill-card">
+                      <div className="card-head">
+                        <h3>{s.name}</h3>
+                        <span className="count-badge">{items.length}</span>
+                      </div>
+                      <div className="tags">{items.map(t => <span key={t}>{t}</span>)}</div>
+                    </article>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
         </Section>
 
         <Section id="experience" title="Experience">
