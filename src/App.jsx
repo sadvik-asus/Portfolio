@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, MotionConfig, useScroll, useInView, animate } from 'framer-motion';
-import { Sun, Moon, Mail } from 'lucide-react';
+import { Sun, Moon, Mail, X, Copy, Check, ExternalLink } from 'lucide-react';
 import { roles, stats, skills, timeline, projects, certs, links } from './data';
 
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,10 +92,91 @@ const Section = ({ id, title, children }) => (
 );
 const A = ({ href, children, ...p }) => <a href={href} target="_blank" rel="noreferrer" {...p}>{children}</a>;
 
+function EmailModal({ open, onClose, email }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = e => { if (e.key === 'Escape') onClose(); };
+    addEventListener('keydown', onKey);
+    return () => removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch { /* ignore clipboard errors */ }
+  };
+
+  const options = [
+    { name: 'Gmail', hint: 'Open in Gmail web', href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`, external: true },
+    { name: 'Outlook', hint: 'Open in Outlook web', href: `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(email)}`, external: true },
+    { name: 'Default Mail App', hint: 'Use device mail client', href: `mailto:${email}`, external: false }
+  ];
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div className="modal-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+          <motion.div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="email-modal-title"
+            initial={{ opacity: 0, scale: .92, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: .92, y: 16 }}
+            transition={{ duration: .2 }}
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="modal-head">
+              <div>
+                <h3 id="email-modal-title">Send an email</h3>
+                <p className="modal-sub">{email}</p>
+              </div>
+              <button type="button" className="icon-btn" onClick={onClose} aria-label="Close modal">
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+            <div className="modal-list">
+              {options.map(o => (
+                <a
+                  key={o.name}
+                  className="modal-opt"
+                  href={o.href}
+                  target={o.external ? '_blank' : undefined}
+                  rel={o.external ? 'noreferrer' : undefined}
+                  onClick={onClose}
+                >
+                  <div>
+                    <strong>{o.name}</strong>
+                    <small>{o.hint}</small>
+                  </div>
+                  <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              ))}
+              <button type="button" className="modal-opt" onClick={copy}>
+                <div>
+                  <strong>{copied ? 'Copied!' : 'Copy email address'}</strong>
+                  <small>{email}</small>
+                </div>
+                {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   const { scrollYProgress } = useScroll();
   const [filter, setFilter] = useState('All');
   const [theme, setTheme] = useState(getInitialTheme);
+  const [emailOpen, setEmailOpen] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try { localStorage.setItem('theme', theme); } catch { /* ignore storage errors */ }
@@ -132,10 +213,10 @@ export default function App() {
             <a className="btn" href={resume} download>Download resume</a>
           </div>
           <div className="socials">
-            <a className="social-pill" href={'mailto:' + links.email} aria-label="Email me">
+            <button type="button" className="social-pill" onClick={() => setEmailOpen(true)} aria-label="Email me">
               <Mail size={16} aria-hidden="true" />
               <span>Email</span>
-            </a>
+            </button>
             <A className="social-pill" href={links.linkedin} aria-label="LinkedIn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
               <span>LinkedIn</span>
@@ -202,7 +283,7 @@ export default function App() {
         <Section id="contact" title="Let’s work together">
           <Reveal><p className="lead">I’m looking for software and AI/ML opportunities.</p>
             <div className="row">
-              <a className="btn main" href={'mailto:' + links.email}>Email me</a>
+              <button type="button" className="btn main" onClick={() => setEmailOpen(true)}>Email me</button>
               <A className="btn" href={links.linkedin}>LinkedIn</A>
               <A className="btn" href={links.github}>GitHub</A>
               {links.instagram && <A className="btn" href={links.instagram}>Instagram</A>}
@@ -211,6 +292,7 @@ export default function App() {
         </Section>
       </main>
       <footer>© {new Date().getFullYear()} Sadvik Kumar</footer>
+      <EmailModal open={emailOpen} onClose={() => setEmailOpen(false)} email={links.email} />
     </MotionConfig>
   );
 }
