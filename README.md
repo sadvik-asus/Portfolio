@@ -1,4 +1,4 @@
-# Sadvik Kumar - Personal Portfolio
+# Vadla Sadvik Kumar - Personal Portfolio
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
